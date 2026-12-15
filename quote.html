@@ -112,6 +112,27 @@
   .checks label { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 8px; font-weight: 500; }
   .checks input { margin-top: 4px; }
 
+  /* add-on services */
+  .addon {
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    transition: border-color .15s, background .15s;
+  }
+  .addon-head { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  .addon-head small { color: var(--ink-soft); font-weight: 500; }
+  .addon-body { display: none; margin-top: 12px; }
+  .addon.on { border-color: var(--orange); background: #FFF8F4; }
+  .addon.on .addon-body { display: block; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .two label, .addon-body > label { display: block; font-weight: 500; font-size: 0.9rem; margin-bottom: 4px; }
+  input[type="range"] { width: 100%; accent-color: var(--orange-dark); }
+  .row.total { border-top: 2px solid var(--navy-dark); border-bottom: 0; margin-top: 4px; padding-top: 10px; font-size: 1.1rem; }
+  .row.total span { font-weight: 700; color: var(--navy-dark); }
+  .row.addon-row { color: #7A3A15; }
+  .eco { background: #E6F4EC; color: #1F6B46; border-radius: 10px; padding: 10px 14px; margin-top: 14px; font-weight: 500; }
+
   /* results */
   .results { position: sticky; top: 16px; }
   .big-price { font-family: "Outfit", sans-serif; font-size: 2.6rem; font-weight: 800; color: var(--navy-dark); }
@@ -162,7 +183,7 @@
   @media (max-width: 860px) {
     .layout { grid-template-columns: 1fr; }
     .results { position: static; }
-    .kitchen-grid { grid-template-columns: 1fr; }
+    .kitchen-grid, .two { grid-template-columns: 1fr; }
   }
   @media print {
     header, .inputs, footer, .btn, .intro p { display: none !important; }
@@ -184,7 +205,7 @@
 
 <section class="intro">
   <h1>Hood Cleaning Quote Estimator</h1>
-  <p>Tell us about your commercial kitchen. You'll see how often the fire code (NFPA 96) says your exhaust hoods must be cleaned, when your next cleaning is due, and an instant estimate.</p>
+  <p>Tell us about your commercial kitchen. You'll see how often the fire code (NFPA 96) says your exhaust hoods must be cleaned, when your next cleaning is due, and an instant estimate. Add grease trap pumping and used cooking oil pickup to see your whole kitchen in one quote.</p>
 </section>
 
 <main class="layout">
@@ -229,6 +250,43 @@
     </div>
 
     <div class="field">
+      <span class="label">Add-on services</span>
+
+      <div class="addon" id="trapCard">
+        <label class="addon-head"><input type="checkbox" id="trapOn"> <strong>Grease trap pumping</strong> <small>keeps FOG out of the sewer</small></label>
+        <div class="addon-body">
+          <div class="two">
+            <div>
+              <label for="trapType">Trap type</label>
+              <select id="trapType">
+                <option value="indoor">Indoor / under-sink trap</option>
+                <option value="outdoor">Outdoor interceptor</option>
+              </select>
+            </div>
+            <div>
+              <label for="trapFreq">Pumping schedule</label>
+              <select id="trapFreq">
+                <option value="12">Monthly</option>
+                <option value="6">Every 2 months</option>
+                <option value="4" selected>Quarterly</option>
+              </select>
+            </div>
+          </div>
+          <div class="hint">Many cities require pumping before grease and solids fill 25% of the trap. Busy kitchens usually need monthly service.</div>
+        </div>
+      </div>
+
+      <div class="addon" id="oilCard">
+        <label class="addon-head"><input type="checkbox" id="oilOn"> <strong>Used cooking oil reclamation</strong> <small>fryer oil pickup</small></label>
+        <div class="addon-body">
+          <label for="oilGal">Fryer oil used per week: <output id="oilGalOut">40</output> gallons</label>
+          <input type="range" id="oilGal" min="5" max="200" step="5" value="40">
+          <div class="hint">We drop off a sealed storage container and haul your used oil away to be recycled, so it never goes down a drain or into a dumpster.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
       <label for="lastClean">When were your hoods last cleaned?</label>
       <input type="date" id="lastClean">
       <div class="hint">Leave blank if you're not sure.</div>
@@ -250,9 +308,14 @@
     <div class="per">per cleaning</div>
     <div class="freq-pill" id="freqPill">Semi-annual cleaning</div>
 
-    <div class="row"><span>Cleanings per year</span><span id="visits">2</span></div>
-    <div class="row"><span>Estimated annual cost</span><span id="annual">$0</span></div>
-    <div class="row"><span>Next cleaning due</span><span id="nextDue">—</span></div>
+    <div class="row"><span>Hood cleanings per year</span><span id="visits">2</span></div>
+    <div class="row"><span>Hood cleaning cost per year</span><span id="annual">$0</span></div>
+    <div class="row addon-row" id="trapRow" hidden><span id="trapLabel">Grease trap pumping</span><span id="trapAnnual">$0</span></div>
+    <div class="row addon-row" id="oilRow" hidden><span>Used cooking oil pickup</span><span>Free</span></div>
+    <div class="row"><span>Next hood cleaning due</span><span id="nextDue">—</span></div>
+    <div class="row total"><span>Total per year</span><span id="total">$0</span></div>
+
+    <div class="eco" id="eco" hidden></div>
 
     <div class="status none" id="status">Add your last cleaning date to see if you're on schedule.</div>
 
@@ -276,7 +339,10 @@
     longDuctPerSystem: 100,
     hardRoof: 75,
     afterHoursPct: 0.10,  // +10% for overnight work
-    recurringDiscount: 0.10
+    recurringDiscount: 0.10,
+    trapIndoor: 175,      // per pumping
+    trapOutdoor: 395,     // per pumping
+    oilPickup: 0          // used cooking oil pickup is free
   };
 
   // NFPA 96 inspection schedule by cooking volume
@@ -312,7 +378,7 @@
     });
   });
 
-  ["bizName", "longDuct", "hardRoof", "afterHours", "lastClean", "plan"].forEach(id => {
+  ["bizName", "longDuct", "hardRoof", "afterHours", "lastClean", "plan", "trapOn", "trapType", "trapFreq", "oilOn", "oilGal"].forEach(id => {
     $(id).addEventListener("input", update);
     $(id).addEventListener("change", update);
   });
@@ -345,6 +411,33 @@
     $("perVisit").textContent = money(price);
     $("visits").textContent = visits;
     $("annual").textContent = money(price * visits);
+
+    // add-on: grease trap pumping
+    const trapOn = $("trapOn").checked;
+    $("trapCard").classList.toggle("on", trapOn);
+    $("trapRow").hidden = !trapOn;
+    let trapYear = 0;
+    if (trapOn) {
+      const perPump = $("trapType").value === "outdoor" ? PRICING.trapOutdoor : PRICING.trapIndoor;
+      const pumps = Number($("trapFreq").value);
+      trapYear = perPump * pumps;
+      $("trapLabel").textContent = "Grease trap pumping (" + pumps + "x)";
+      $("trapAnnual").textContent = money(trapYear);
+    }
+
+    // add-on: used cooking oil reclamation
+    const oilOn = $("oilOn").checked;
+    const gallons = Number($("oilGal").value);
+    $("oilGalOut").textContent = gallons;
+    $("oilCard").classList.toggle("on", oilOn);
+    $("oilRow").hidden = !oilOn;
+    $("eco").hidden = !oilOn;
+    if (oilOn) {
+      const yearly = gallons * 52;
+      $("eco").textContent = "About " + yearly.toLocaleString("en-US") + " gallons of used fryer oil recycled each year instead of clogging drains or going to a landfill.";
+    }
+
+    $("total").textContent = money(price * visits + trapYear + (oilOn ? PRICING.oilPickup : 0));
     $("freqPill").textContent = k.label + " cleaning (NFPA 96)";
 
     const name = $("bizName").value.trim();

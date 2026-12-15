@@ -1,0 +1,65 @@
+/* Custom CSS 1: my overrides on top of the Start Bootstrap Resume theme */
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  color: #3A3D43;
+}
+
+h1, h2, h3, h4, h5, h6,
+.subheading,
+#sideNav .navbar-nav .nav-item .nav-link,
+.navbar-brand {
+  font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+h1 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  color: #18354E;
+}
+
+/* Dark orange keeps good contrast on white */
+.text-primary {
+  color: #C2531F !important;
+}
+
+#sideNav.bg-primary {
+  background-color: #18354E !important;
+}
+
+#sideNav .navbar-nav .nav-item .nav-link:hover,
+#sideNav .navbar-nav .nav-item .nav-link.active {
+  color: #FC9C6F;
+}
+
+.resume-bullets {
+  padding-left: 1.2rem;
+}
+
+.resume-bullets li {
+  margin-bottom: 0.4rem;
+}
+
+.social-icons .social-icon:hover {
+  background-color: #C2531F;
+}
+
+.project-card {
+  border-left: 5px solid #FA824C;
+  background-color: #F3F6F9;
+  padding: 1.5rem 1.75rem;
+  border-radius: 0.5rem;
+}
+
+.btn-primary {
+  background-color: #21496B;
+  border-color: #21496B;
+}
+
+.btn-primary:hover {
+  background-color: #C2531F;
+  border-color: #C2531F;
+}

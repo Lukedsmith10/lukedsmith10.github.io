@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="LS monogram">
+  <circle cx="100" cy="100" r="100" fill="#18354E"/>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#FA824C" stroke-width="4"/>
+  <text x="100" y="124" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="72" font-weight="700" fill="#FFFFFF" letter-spacing="2">LS</text>
+</svg>

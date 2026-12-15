@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Illustration of a golf hole with a green, flagstick, bunker, and a ball on the fairway">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8FC6E8"/>
+      <stop offset="1" stop-color="#DDF0FA"/>
+    </linearGradient>
+    <linearGradient id="rough" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3F7D3A"/>
+      <stop offset="1" stop-color="#2C5E2A"/>
+    </linearGradient>
+    <linearGradient id="fairway" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7DBA57"/>
+      <stop offset="1" stop-color="#5E9E42"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#sky)"/>
+  <circle cx="660" cy="80" r="38" fill="#FFF4C2"/>
+  <!-- distant hills and trees -->
+  <path d="M0 210 Q120 150 250 195 T520 180 T800 190 V260 H0 Z" fill="#6F9F6A"/>
+  <g fill="#2F5D34">
+    <ellipse cx="70" cy="205" rx="34" ry="46"/>
+    <ellipse cx="120" cy="200" rx="28" ry="40"/>
+    <ellipse cx="700" cy="200" rx="36" ry="48"/>
+    <ellipse cx="750" cy="210" rx="30" ry="40"/>
+  </g>
+  <!-- rough -->
+  <rect y="230" width="800" height="220" fill="url(#rough)"/>
+  <!-- fairway with mowing stripes -->
+  <path d="M120 450 C220 360 330 300 470 262 C560 238 640 236 700 246 L720 268 C640 262 560 280 500 312 C400 362 330 410 300 450 Z" fill="url(#fairway)"/>
+  <path d="M180 450 C260 380 340 330 440 296" stroke="#8ACB63" stroke-width="18" fill="none" opacity="0.5"/>
+  <path d="M240 450 C300 400 360 360 460 314" stroke="#8ACB63" stroke-width="14" fill="none" opacity="0.4"/>
+  <!-- green -->
+  <ellipse cx="600" cy="258" rx="110" ry="30" fill="#8FD16A"/>
+  <ellipse cx="600" cy="258" rx="92" ry="23" fill="#9BDB77"/>
+  <!-- bunker -->
+  <path d="M440 300 C470 285 520 288 540 302 C520 318 465 320 440 300 Z" fill="#EBD9A6"/>
+  <!-- cup and flag -->
+  <ellipse cx="620" cy="260" rx="7" ry="3" fill="#1B2A1B"/>
+  <line x1="620" y1="260" x2="620" y2="150" stroke="#F5F5F5" stroke-width="4"/>
+  <path d="M622 152 L672 168 L622 184 Z" fill="#E4572E"/>
+  <!-- ball and shadow -->
+  <ellipse cx="262" cy="404" rx="16" ry="5" fill="#1E3F1D" opacity="0.45"/>
+  <circle cx="258" cy="392" r="13" fill="#FFFFFF" stroke="#D9D9D9" stroke-width="1.5"/>
+  <g fill="#D3D3D3">
+    <circle cx="253" cy="388" r="1.6"/><circle cx="259" cy="386" r="1.6"/><circle cx="264" cy="390" r="1.6"/>
+    <circle cx="255" cy="394" r="1.6"/><circle cx="261" cy="396" r="1.6"/>
+  </g>
+  <!-- ball flight arc -->
+  <path d="M258 380 Q430 40 612 248" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="8 10" fill="none" opacity="0.85"/>
+</svg>

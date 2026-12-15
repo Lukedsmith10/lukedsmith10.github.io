@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hood Cleaning Quote Estimator | Luke Smith</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #26547C;
+    --navy-dark: #18354E;
+    --orange: #FA824C;
+    --orange-dark: #C2531F;
+    --ink: #15171A;
+    --ink-soft: #52555C;
+    --line: #D6DEE6;
+    --bg: #F3F6F9;
+    --ok: #2D8F5F;
+    --warn: #D9A21A;
+    --bad: #C73838;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Inter", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.5;
+  }
+  h1, h2, h3 { font-family: "Outfit", Arial, sans-serif; margin: 0; }
+  .mono { font-family: "JetBrains Mono", monospace; }
+
+  header {
+    background: var(--navy-dark);
+    color: #fff;
+    padding: 14px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  header .brand { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 1.2rem; }
+  header .brand span { color: var(--orange); }
+  header nav a { color: #fff; text-decoration: none; margin-left: 18px; font-weight: 600; }
+  header nav a:hover { color: var(--orange); }
+
+  .intro { max-width: 1120px; margin: 28px auto 0; padding: 0 20px; }
+  .intro h1 { font-size: 2.1rem; color: var(--navy-dark); }
+  .intro p { color: var(--ink-soft); max-width: 720px; margin: 6px 0 0; }
+
+  .layout {
+    max-width: 1120px;
+    margin: 22px auto 48px;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 22px;
+    align-items: start;
+  }
+  .panel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px 24px;
+  }
+  .panel h2 { font-size: 1.25rem; color: var(--navy-dark); margin-bottom: 14px; }
+
+  .field { margin-bottom: 18px; }
+  .field > label, .field > .label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .hint { font-size: 0.85rem; color: var(--ink-soft); margin-top: 4px; }
+
+  input[type="text"], input[type="date"], select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font: inherit;
+    background: #fff;
+  }
+  input:focus, select:focus { outline: 2px solid var(--navy); outline-offset: 1px; }
+
+  .kitchen-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kitchen-opt {
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .kitchen-opt input { display: none; }
+  .kitchen-opt strong { display: block; font-size: 0.95rem; }
+  .kitchen-opt small { color: var(--ink-soft); }
+  .kitchen-opt.selected { border-color: var(--navy); background: #EAF1F7; }
+
+  .stepper { display: flex; align-items: center; gap: 10px; }
+  .stepper button {
+    width: 38px; height: 38px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .stepper button:hover { border-color: var(--navy); }
+  .stepper output { min-width: 36px; text-align: center; font-weight: 700; font-size: 1.15rem; }
+
+  .checks label { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 8px; font-weight: 500; }
+  .checks input { margin-top: 4px; }
+
+  /* results */
+  .results { position: sticky; top: 16px; }
+  .big-price { font-family: "Outfit", sans-serif; font-size: 2.6rem; font-weight: 800; color: var(--navy-dark); }
+  .per { color: var(--ink-soft); font-weight: 500; }
+  .row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .row span:last-child { font-weight: 600; }
+  .freq-pill {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin: 8px 0 14px;
+  }
+  .status {
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 16px 0;
+    font-weight: 600;
+  }
+  .status.ok { background: #E6F4EC; color: #1F6B46; }
+  .status.soon { background: #FBF3DD; color: #7A5A06; }
+  .status.overdue { background: #F9E3E3; color: #9A2727; }
+  .status.none { background: #EEF1F4; color: var(--ink-soft); }
+  .savings { background: #FFF1EA; border: 1px solid #FDB794; border-radius: 10px; padding: 10px 14px; margin-top: 14px; }
+  .savings strong { color: var(--orange-dark); }
+
+  .btn {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 11px 18px;
+    border-radius: 8px;
+    border: 0;
+    background: var(--orange-dark);
+    color: #fff;
+    font: 600 1rem "Inter", sans-serif;
+    cursor: pointer;
+  }
+  .btn:hover { background: #A8461A; }
+  .fine { font-size: 0.8rem; color: var(--ink-soft); margin-top: 12px; }
+
+  footer { text-align: center; color: var(--ink-soft); padding: 0 20px 30px; font-size: 0.9rem; }
+  footer a { color: var(--navy); }
+
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    .results { position: static; }
+    .kitchen-grid { grid-template-columns: 1fr; }
+  }
+  @media print {
+    header, .inputs, footer, .btn, .intro p { display: none !important; }
+    .layout { display: block; margin: 0; }
+    .panel { border: 0; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Hood<span>Quote</span></div>
+  <nav>
+    <a href="golf.html">Golf Page</a>
+    <a href="index.html">Résumé</a>
+  </nav>
+</header>
+
+<section class="intro">
+  <h1>Hood Cleaning Quote Estimator</h1>
+  <p>Tell us about your commercial kitchen. You'll see how often the fire code (NFPA 96) says your exhaust hoods must be cleaned, when your next cleaning is due, and an instant estimate.</p>
+</section>
+
+<main class="layout">
+  <!-- INPUTS -->
+  <section class="panel inputs">
+    <h2>Your kitchen</h2>
+
+    <div class="field">
+      <label for="bizName">Business name</label>
+      <input type="text" id="bizName" placeholder="e.g. Cougar Grill">
+    </div>
+
+    <div class="field">
+      <span class="label">What kind of cooking happens here?</span>
+      <div class="kitchen-grid" id="kitchenGrid"></div>
+    </div>
+
+    <div class="field">
+      <span class="label">Hood systems</span>
+      <div class="stepper">
+        <button type="button" data-step="systems" data-dir="-1" aria-label="Fewer hood systems">−</button>
+        <output id="systemsOut">1</output>
+        <button type="button" data-step="systems" data-dir="1" aria-label="More hood systems">+</button>
+      </div>
+      <div class="hint">One system = one hood, its ductwork, and one exhaust fan.</div>
+    </div>
+
+    <div class="field">
+      <span class="label">Extra exhaust fans</span>
+      <div class="stepper">
+        <button type="button" data-step="fans" data-dir="-1" aria-label="Fewer extra fans">−</button>
+        <output id="fansOut">0</output>
+        <button type="button" data-step="fans" data-dir="1" aria-label="More extra fans">+</button>
+      </div>
+    </div>
+
+    <div class="field checks">
+      <span class="label">Job details</span>
+      <label><input type="checkbox" id="longDuct"> Long or multi-story duct runs</label>
+      <label><input type="checkbox" id="hardRoof"> Hard roof access (no fixed ladder or hatch)</label>
+      <label><input type="checkbox" id="afterHours"> Must be cleaned overnight / after close</label>
+    </div>
+
+    <div class="field">
+      <label for="lastClean">When were your hoods last cleaned?</label>
+      <input type="date" id="lastClean">
+      <div class="hint">Leave blank if you're not sure.</div>
+    </div>
+
+    <div class="field">
+      <label for="plan">Service plan</label>
+      <select id="plan">
+        <option value="recurring">Recurring service agreement (save 10%)</option>
+        <option value="one">One-time cleaning</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="panel results" aria-live="polite">
+    <h2 id="quoteTitle">Your estimate</h2>
+    <div class="big-price" id="perVisit">$0</div>
+    <div class="per">per cleaning</div>
+    <div class="freq-pill" id="freqPill">Semi-annual cleaning</div>
+
+    <div class="row"><span>Cleanings per year</span><span id="visits">2</span></div>
+    <div class="row"><span>Estimated annual cost</span><span id="annual">$0</span></div>
+    <div class="row"><span>Next cleaning due</span><span id="nextDue">—</span></div>
+
+    <div class="status none" id="status">Add your last cleaning date to see if you're on schedule.</div>
+
+    <div class="savings" id="savings"></div>
+
+    <button class="btn" type="button" id="printBtn">Print / save my quote</button>
+    <p class="fine">Sample pricing for a class project, not a binding quote. Cleaning frequencies follow the NFPA 96 inspection schedule for commercial cooking operations; your local fire marshal has final say.</p>
+  </section>
+</main>
+
+<footer>
+  Built by Luke Smith with AI help for IS 201 · <a href="golf.html">Back to my golf page</a> · <a href="index.html">Résumé</a>
+</footer>
+
+<script>
+  // ---------- settings (sample numbers, edit freely) ----------
+  const PRICING = {
+    perSystem: 450,       // hood + plenum + ductwork + one fan
+    tripFee: 150,         // added once per visit
+    extraFan: 125,        // each additional exhaust fan
+    longDuctPerSystem: 100,
+    hardRoof: 75,
+    afterHoursPct: 0.10,  // +10% for overnight work
+    recurringDiscount: 0.10
+  };
+
+  // NFPA 96 inspection schedule by cooking volume
+  const KITCHENS = [
+    { id: "solid",    name: "Solid fuel",       desc: "Wood-fired or charcoal ovens and grills", months: 1,  label: "Monthly" },
+    { id: "high",     name: "High volume",      desc: "24-hour, charbroiling, wok, fast food",    months: 3,  label: "Quarterly" },
+    { id: "moderate", name: "Moderate volume",  desc: "Typical sit-down restaurant",              months: 6,  label: "Semi-annual" },
+    { id: "low",      name: "Low volume",       desc: "Churches, day camps, seasonal kitchens",   months: 12, label: "Annual" }
+  ];
+
+  const state = { kitchen: "moderate", systems: 1, fans: 0 };
+  const $ = (id) => document.getElementById(id);
+  const money = (n) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+
+  // build kitchen type cards
+  const grid = $("kitchenGrid");
+  KITCHENS.forEach(k => {
+    const lab = document.createElement("label");
+    lab.className = "kitchen-opt";
+    lab.innerHTML = '<input type="radio" name="kitchen" value="' + k.id + '"><strong>' + k.name + '</strong><small>' + k.desc + '</small>';
+    lab.querySelector("input").addEventListener("change", () => { state.kitchen = k.id; update(); });
+    grid.appendChild(lab);
+  });
+  grid.querySelector('input[value="' + state.kitchen + '"]').checked = true;
+
+  // steppers
+  document.querySelectorAll("[data-step]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.step;
+      const min = key === "systems" ? 1 : 0;
+      state[key] = Math.min(30, Math.max(min, state[key] + Number(btn.dataset.dir)));
+      update();
+    });
+  });
+
+  ["bizName", "longDuct", "hardRoof", "afterHours", "lastClean", "plan"].forEach(id => {
+    $(id).addEventListener("input", update);
+    $(id).addEventListener("change", update);
+  });
+  $("printBtn").addEventListener("click", () => window.print());
+
+  function addMonths(date, months) {
+    const d = new Date(date);
+    d.setMonth(d.getMonth() + months);
+    return d;
+  }
+
+  function update() {
+    const k = KITCHENS.find(x => x.id === state.kitchen);
+    document.querySelectorAll(".kitchen-opt").forEach(el =>
+      el.classList.toggle("selected", el.querySelector("input").value === state.kitchen));
+    $("systemsOut").textContent = state.systems;
+    $("fansOut").textContent = state.fans;
+
+    // price per visit
+    let price = PRICING.tripFee + state.systems * PRICING.perSystem + state.fans * PRICING.extraFan;
+    if ($("longDuct").checked) price += state.systems * PRICING.longDuctPerSystem;
+    if ($("hardRoof").checked) price += PRICING.hardRoof;
+    if ($("afterHours").checked) price *= 1 + PRICING.afterHoursPct;
+
+    const recurring = $("plan").value === "recurring";
+    const fullPrice = price;
+    if (recurring) price *= 1 - PRICING.recurringDiscount;
+
+    const visits = 12 / k.months;
+    $("perVisit").textContent = money(price);
+    $("visits").textContent = visits;
+    $("annual").textContent = money(price * visits);
+    $("freqPill").textContent = k.label + " cleaning (NFPA 96)";
+
+    const name = $("bizName").value.trim();
+    $("quoteTitle").textContent = name ? "Estimate for " + name : "Your estimate";
+
+    // savings box
+    const yearlySave = (fullPrice - price) * visits;
+    $("savings").innerHTML = recurring
+      ? "On a recurring agreement you save <strong>" + money(yearlySave) + "</strong> a year, and we schedule every cleaning for you."
+      : "Switch to a recurring agreement to save <strong>" + money(fullPrice * PRICING.recurringDiscount * visits) + "</strong> a year.";
+
+    // schedule status
+    const last = $("lastClean").value;
+    const status = $("status");
+    if (!last) {
+      $("nextDue").textContent = "—";
+      status.className = "status none";
+      status.textContent = "Add your last cleaning date to see if you're on schedule.";
+      return;
+    }
+    const due = addMonths(last + "T12:00:00", k.months);
+    const today = new Date(); today.setHours(12, 0, 0, 0);
+    const days = Math.round((due - today) / 86400000);
+    $("nextDue").textContent = due.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    if (days < 0) {
+      status.className = "status overdue";
+      status.textContent = "Overdue by " + (-days) + " day" + (days === -1 ? "" : "s") + ". Grease buildup is a fire risk and a fire-code violation. Book a cleaning now.";
+    } else if (days <= 30) {
+      status.className = "status soon";
+      status.textContent = "Due in " + days + " day" + (days === 1 ? "" : "s") + ". Time to get on the schedule.";
+    } else {
+      status.className = "status ok";
+      status.textContent = "You're on schedule: " + days + " days until your next cleaning.";
+    }
+  }
+
+  update();
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Golf Junkie | Luke Smith</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/golf.css">
+</head>
+<body id="top">
+
+  <div class="topbar">
+    <span class="logo">⛳ Golf Junkie</span>
+    <nav class="topnav">
+      <a href="#majors">Majors</a>
+      <a href="#sim">Sim numbers</a>
+      <a href="#video">Video</a>
+      <a href="#data">Data</a>
+      <a href="index.html">Résumé</a>
+      <a href="quote.html" class="nav-app">Web App</a>
+    </nav>
+  </div>
+
+  <div class="hero">
+    <img class="hero-img" src="images/golf-hole.svg" alt="Illustration of a golf hole with a ball flying toward the flag">
+    <div class="hero-badge">
+      <h1>Golf Junkie</h1>
+      <p>Courses, simulators, and the numbers behind a good swing.</p>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <div class="card intro">
+      <h2>Why golf?</h2>
+      <p>Golf is my favorite way to unplug. You're competing against the course and against yourself, and you can always get a little better. When it's snowing in Utah, I move indoors to the golf simulator, which turns every swing into data.</p>
+      <p class="jump">Jump to: <a href="#majors">the four majors</a> · <a href="#sim">reading sim numbers</a> · <a href="#video">Tiger at Augusta</a> · <a href="#data">golf history in data</a></p>
+    </div>
+
+    <div class="card" id="majors">
+      <h2>The Four Majors</h2>
+      <p>Men's professional golf has four major championships, played in this order every year:</p>
+      <ol class="majors-list">
+        <li><strong>The Masters</strong>
+          <ul>
+            <li>Played every April at Augusta National Golf Club in Georgia</li>
+            <li>The only major held on the same course every year</li>
+            <li>The winner gets the green jacket</li>
+          </ul>
+        </li>
+        <li><strong>PGA Championship</strong>
+          <ul>
+            <li>Played in May at a different course each year</li>
+            <li>The winner lifts the Wanamaker Trophy</li>
+          </ul>
+        </li>
+        <li><strong>U.S. Open</strong>
+          <ul>
+            <li>Played in June and run by the USGA</li>
+            <li>Famous for narrow fairways, deep rough, and brutal scoring</li>
+          </ul>
+        </li>
+        <li><strong>The Open Championship</strong>
+          <ul>
+            <li>Played in July on links courses in the United Kingdom</li>
+            <li>The oldest major; the winner gets the Claret Jug</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="card" id="sim">
+      <h2>Reading Your Sim Numbers</h2>
+      <p>A launch monitor throws a lot of numbers at you. These are the ones worth watching:</p>
+      <ol>
+        <li><strong>Club speed</strong>: how fast the clubhead is moving at impact.</li>
+        <li><strong>Ball speed</strong>: how fast the ball leaves the face. More ball speed means more distance.</li>
+        <li><strong>Smash factor</strong>: ball speed divided by club speed. It shows how centered your strike was. A pure driver strike is close to 1.50.</li>
+        <li><strong>Launch angle and spin</strong>: together they decide how high the ball flies and how far it carries.</li>
+      </ol>
+    </div>
+
+    <div class="card" id="video">
+      <h2>Tiger at Augusta</h2>
+      <p>One of the greatest comebacks in sports: every shot from Tiger Woods' final round at the 2019 Masters, which won him his fifth green jacket.</p>
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/HCWINl46RqM" title="Tiger Woods' Final Round, Every Single Shot, The Masters" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="card" id="data">
+      <h2>Golf History in Data</h2>
+      <p>An interactive Tableau visualization of golf's history. Hover over and click the chart to explore it. <span class="credit">Viz by Ben Davis on Tableau Public.</span></p>
+      <div class="tableau-wrap">
+        <tableau-viz id="golfViz" src="https://public.tableau.com/views/VisualHistoryofGolf/Dashboard5" toolbar="bottom" hide-tabs></tableau-viz>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <p>Built from scratch by Luke Smith for IS 201 · <a href="index.html">Résumé</a> · <a href="quote.html">Hood Cleaning Quote App</a> · <a href="#top">Back to top ↑</a></p>
+  </div>
+
+  <a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
+
+  <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+</body>
+</html>
